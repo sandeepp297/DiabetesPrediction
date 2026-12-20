@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiaPredict | Diabetes Risk Prediction</title>
+
+    <!-- SECTION 1: CONNECT CSS FILE -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- SECTION 2: CONNECT JAVASCRIPT FILE -->
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+<!-- SECTION 3: NAVIGATION BAR -->
+
+<header class="navbar">
+
+    <a class="brand" href="/">
+        DiaPredict<span>.</span>
+    </a>
+
+    <div class="nav-status">
+        <i></i> ML Powered Assessment
+    </div>
+
+</header>
+
+
+<!-- SECTION 4: MAIN WEBSITE CONTENT -->
+
+<main class="container">
+
+    <section class="hero">
+
+        <!-- LEFT SIDE: WEBSITE INTRODUCTION -->
+
+        <div class="hero-copy">
+
+            <p class="eyebrow">SMARTER HEALTH INSIGHTS</p>
+
+            <h1>
+                Understand your<br>
+                health with <span>data.</span>
+            </h1>
+
+            <p class="hero-description">
+                Enter your basic health information and symptoms
+                to receive a machine-learning-based diabetes risk prediction.
+            </p>
+
+            <div class="features">
+
+                <div><span>✓</span> Simple health questionnaire</div>
+
+                <div><span>✓</span> Machine learning prediction</div>
+
+                <div><span>✓</span> Quick assessment result</div>
+
+            </div>
+
+
+            <!-- DECORATIVE HEALTH ILLUSTRATION -->
+
+            <div class="illustration" aria-hidden="true">
+
+                <div class="circle circle-one"></div>
+                <div class="circle circle-two"></div>
+
+                <div class="health-icon">
+                    <div class="cross-horizontal"></div>
+                    <div class="cross-vertical"></div>
+                </div>
+
+                <div class="pulse-line">
+                    <svg viewBox="0 0 400 100">
+                        <polyline
+                            points="0,50 90,50 120,50 145,15 170,85 195,35 215,50 400,50"
+                        />
+                    </svg>
+                </div>
+
+                <div class="illustration-text">
+                    Health awareness starts with understanding.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: PREDICTION FORM -->
+
+        <section class="form-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <p class="eyebrow">HEALTH INFORMATION</p>
+
+                    <h2>Complete your assessment</h2>
+
+                    <p class="subtext">
+                        Please provide the following details.
+                    </p>
+
+                </div>
+
+                <div class="health-icon-small">✚</div>
+
+            </div>
+
+
+            <!-- DISPLAY ERROR MESSAGE -->
+
+            {% if error %}
+
+            <div class="error-message">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- SECTION 5: USER INPUT FORM -->
+
+            <form method="POST" id="diabetes-form">
+
+
+                <!-- PERSONAL INFORMATION -->
+
+                <h3><b>01</b> Personal information</h3>
+
+                <div class="grid two">
+
+                    <div class="field">
+
+                        <label for="gender">Gender</label>
+
+                        <select name="gender" id="gender" required>
+
+                            <option value="Male"
+                            {% if form_data.get('gender', 'Male') == 'Male' %}selected{% endif %}>
+                                Male
+                            </option>
+
+                            <option value="Female"
+                            {% if form_data.get('gender') == 'Female' %}selected{% endif %}>
+                                Female
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="age">Age (years)</label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            name="age"
+                            min="1"
+                            max="120"
+                            placeholder="e.g. 45"
+                            value="{{ form_data.get('age', '') }}"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- SYMPTOM INFORMATION -->
+
+                <h3 class="section-gap">
+                    <b>02</b> Symptoms and health indicators
+                </h3>
+
+                <p class="form-description">
+                    Select Yes or No for each of the following indicators.
+                </p>
+
+
+                {% set symptoms = [
+
+                    ('polyuria', 'Frequent urination'),
+
+                    ('polydipsia', 'Excessive thirst'),
+
+                    ('sudden_weight_loss', 'Sudden weight loss'),
+
+                    ('weakness', 'General weakness'),
+
+                    ('polyphagia', 'Excessive hunger'),
+
+                    ('genital_thrush', 'Genital thrush'),
+
+                    ('visual_blurring', 'Blurred vision'),
+
+                    ('itching', 'Itching'),
+
+                    ('irritability', 'Irritability'),
+
+                    ('delayed_healing', 'Delayed wound healing'),
+
+                    ('partial_paresis', 'Partial muscle weakness'),
+
+                    ('muscle_stiffness', 'Muscle stiffness'),
+
+                    ('alopecia', 'Hair loss'),
+
+                    ('obesity', 'Obesity')
+
+                ] %}
+
+
+                <!-- DISPLAY ALL SYMPTOM DROPDOWNS -->
+
+                <div class="symptoms-grid">
+
+                    {% for key, label in symptoms %}
+
+                    <div class="symptom-field">
+
+                        <label for="{{ key }}">
+                            {{ label }}
+                        </label>
+
+                        <select
+                            name="{{ key }}"
+                            id="{{ key }}"
+                            required
+                        >
+
+                            <option value="Yes"
+                            {% if form_data.get(key, 'No') == 'Yes' %}selected{% endif %}>
+                                Yes
+                            </option>
+
+                            <option value="No"
+                            {% if form_data.get(key, 'No') == 'No' %}selected{% endif %}>
+                                No
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- SECTION 6: PREDICTION BUTTON -->
+
+                <button class="predict-btn" type="submit">
+
+                    <span>Predict Diabetes Risk</span>
+
+                    <span class="arrow">↗</span>
+
+                </button>
+
+                <p class="fine-print">
+                    ◇ This tool is for educational and awareness purposes only.
+                </p>
+
+            </form>
+
+
+            <!-- SECTION 7: DISPLAY PREDICTION RESULT -->
+
+            {% if prediction is not none %}
+
+            <div class="result-card
+                {% if prediction == 'Positive' %}
+                    positive-result
+                {% else %}
+                    negative-result
+                {% endif %}"
+                aria-live="polite">
+
+                <p class="result-label">
+                    YOUR PREDICTION RESULT
+                </p>
+
+                <div class="result-status">
+                    {{ prediction }}
+                </div>
+
+                {% if probability is not none %}
+
+                <p class="result-note">
+                    Model-estimated probability of a Positive result:
+                    <strong>{{ probability }}%</strong>
+                </p>
+
+                {% endif %}
+
+                <p class="result-note">
+                    This is a machine-learning prediction, not a medical diagnosis.
+                    Please consult a qualified healthcare professional for
+                    medical evaluation.
+                </p>
+
+                <button
+                    type="button"
+                    id="edit-btn"
+                    class="edit-btn"
+                >
+                    Update your answers ↑
+                </button>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </section>
+
+
+    <!-- SECTION 8: DISCLAIMER -->
+
+    <div class="disclaimer">
+
+        <strong>Important:</strong>
+
+        This project is an educational machine-learning application.
+        Its predictions are based on the patterns in the training dataset
+        and should not be used to diagnose diabetes or make treatment decisions.
+
+    </div>
+
+</main>
+
+
+<!-- SECTION 9: FOOTER -->
+
+<footer>
+
+    <a class="brand footer-brand" href="/">
+        DiaPredict<span>.</span>
+    </a>
+
+    <p>
+        Built with Python, Flask, HTML, CSS, JavaScript and Scikit-learn
+    </p>
+
+</footer>
+
+</body>
+</html>

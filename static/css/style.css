@@ -1,0 +1,573 @@
+/* SECTION 1: GLOBAL STYLING */
+
+:root {
+    --purple: #7455e8;
+    --purple-dark: #5c40c4;
+    --ink: #20263b;
+    --muted: #8991a4;
+    --line: #e9ebf2;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fafbfe;
+    color: var(--ink);
+}
+
+
+/* SECTION 2: NAVIGATION BAR */
+
+.navbar {
+    height: 82px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 28px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.brand span {
+    color: var(--purple);
+}
+
+.nav-status {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.nav-status i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    background: #35b987;
+    border-radius: 50%;
+}
+
+
+/* SECTION 3: MAIN CONTAINER */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 48px 28px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+
+/* SECTION 4: LEFT SIDE INTRODUCTION */
+
+.hero-copy {
+    padding-top: 30px;
+}
+
+.eyebrow {
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 20px 0;
+    font-size: clamp(40px, 4.5vw, 60px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+}
+
+h1 span {
+    color: var(--purple);
+}
+
+.hero-description {
+    max-width: 390px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.features {
+    margin-top: 25px;
+    display: grid;
+    gap: 12px;
+    font-size: 12px;
+    color: #566075;
+}
+
+.features span {
+    color: var(--purple);
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+
+/* SECTION 5: HEALTH ILLUSTRATION */
+
+.illustration {
+    position: relative;
+    height: 220px;
+    max-width: 400px;
+    margin-top: 35px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(140deg, #e9e4ff, #ddf5e9);
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff70;
+}
+
+.circle-one {
+    width: 120px;
+    height: 120px;
+    top: -35px;
+    left: -25px;
+}
+
+.circle-two {
+    width: 90px;
+    height: 90px;
+    right: 20px;
+    bottom: 20px;
+}
+
+.health-icon {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85px;
+    height: 85px;
+    border-radius: 25px;
+    background: white;
+    box-shadow: 0 10px 30px #7455e822;
+}
+
+.cross-horizontal,
+.cross-vertical {
+    position: absolute;
+    background: #7455e8;
+    border-radius: 5px;
+}
+
+.cross-horizontal {
+    width: 42px;
+    height: 13px;
+    top: 36px;
+    left: 21px;
+}
+
+.cross-vertical {
+    width: 13px;
+    height: 42px;
+    top: 21px;
+    left: 36px;
+}
+
+.pulse-line {
+    position: absolute;
+    left: 0;
+    bottom: 30px;
+    width: 100%;
+}
+
+.pulse-line svg {
+    width: 100%;
+}
+
+.pulse-line polyline {
+    fill: none;
+    stroke: #7455e8;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.illustration-text {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    text-align: center;
+    color: #6757a4;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* SECTION 6: FORM CARD */
+
+.form-card {
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: 0 20px 55px #2530520c;
+}
+
+.card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 27px;
+}
+
+.card-heading h2 {
+    font-size: 22px;
+    margin: 9px 0 7px;
+    letter-spacing: -0.8px;
+}
+
+.subtext {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.health-icon-small {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #f0edff;
+    color: var(--purple);
+    font-size: 25px;
+}
+
+
+/* SECTION 7: FORM HEADINGS */
+
+h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    margin: 0 0 17px;
+}
+
+h3 b {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 8px;
+    background: #f0edff;
+    color: var(--purple);
+    font-size: 10px;
+}
+
+.section-gap {
+    margin-top: 28px;
+}
+
+.form-description {
+    margin: -8px 0 15px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* SECTION 8: INPUT FIELDS */
+
+.field {
+    min-width: 0;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #566075;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+input,
+select {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #e2e6ef;
+    border-radius: 9px;
+    background: #fbfcfe;
+    color: #273047;
+    font: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #a99af2;
+    box-shadow: 0 0 0 3px #7455e815;
+}
+
+.grid {
+    display: grid;
+    gap: 13px;
+    margin-top: 15px;
+}
+
+.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* SECTION 9: SYMPTOM FIELDS */
+
+.symptoms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.symptom-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #e8ebf2;
+    border-radius: 10px;
+}
+
+.symptom-field label {
+    color: #586176;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.symptom-field select {
+    width: 72px;
+    min-width: 72px;
+    height: 31px;
+    padding: 0 5px;
+    background: #f8f7ff;
+    border-color: #ece8ff;
+    color: #6650bd;
+    font-size: 10px;
+}
+
+
+/* SECTION 10: PREDICTION BUTTON */
+
+.predict-btn {
+    width: 100%;
+    height: 51px;
+    margin-top: 25px;
+    padding: 0 17px 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border: 0;
+    border-radius: 11px;
+    background: var(--purple);
+    color: white;
+
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+
+    box-shadow: 0 9px 18px #7455e82c;
+    transition: background .2s, transform .2s;
+}
+
+.predict-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-1px);
+}
+
+.arrow {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+    background: #ffffff25;
+    font-size: 18px;
+}
+
+.fine-print {
+    text-align: center;
+    color: #9aa1b0;
+    font-size: 9px;
+    margin: 13px 0 0;
+}
+
+
+/* SECTION 11: RESULT CARD */
+
+.result-card {
+    margin-top: 23px;
+    padding: 22px;
+    border-radius: 16px;
+    color: white;
+}
+
+.positive-result {
+    background: linear-gradient(120deg, #6d303e, #bd5364);
+}
+
+.negative-result {
+    background: linear-gradient(120deg, #174b43, #279b79);
+}
+
+.result-label {
+    color: #ffffffc9;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.result-status {
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.result-note {
+    color: #ffffffdf;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.edit-btn {
+    padding: 9px 12px;
+    border: 1px solid #ffffff55;
+    border-radius: 8px;
+    background: #ffffff12;
+    color: white;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+
+/* SECTION 12: ERROR AND DISCLAIMER */
+
+.error-message {
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #fff0f0;
+    color: #a52d35;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.disclaimer {
+    margin-top: 22px;
+    padding: 15px 18px;
+    border: 1px solid #e5e8f1;
+    border-radius: 12px;
+    color: #7b8497;
+    font-size: 10px;
+    line-height: 1.7;
+    background: #ffffffa8;
+}
+
+.disclaimer strong {
+    color: #555f74;
+}
+
+
+/* SECTION 13: FOOTER */
+
+footer {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 28px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: #9aa1b0;
+    font-size: 10px;
+}
+
+.footer-brand {
+    font-size: 19px;
+}
+
+
+/* SECTION 14: RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero-copy {
+        padding-top: 0;
+    }
+
+    .illustration {
+        display: none;
+    }
+
+    .container {
+        max-width: 700px;
+    }
+}
+
+
+@media (max-width: 520px) {
+
+    .navbar {
+        height: 70px;
+        padding: 0 17px;
+    }
+
+    .container {
+        padding: 28px 13px;
+    }
+
+    h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .form-card {
+        padding: 20px 15px;
+    }
+
+    .symptoms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        padding: 0 17px 25px;
+        flex-wrap: wrap;
+    }
+
+}
